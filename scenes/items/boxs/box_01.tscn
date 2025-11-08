@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://c6iv4hkr6vrot"]
+
+[ext_resource type="Texture2D" uid="uid://cf31pto8qc7uq" path="res://resource/Items/Boxes/Box1/Idle.png" id="1_l50es"]
+[ext_resource type="Texture2D" uid="uid://cegtpue5l1ccv" path="res://resource/Items/Boxes/Box1/Hit (28x24).png" id="2_boof6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0yig"]
+atlas = ExtResource("1_l50es")
+region = Rect2(0, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfawt"]
+atlas = ExtResource("2_boof6")
+region = Rect2(0, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt8au"]
+atlas = ExtResource("2_boof6")
+region = Rect2(28, 0, 28, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx5ux"]
+atlas = ExtResource("2_boof6")
+region = Rect2(56, 0, 28, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0381i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0yig")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfawt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mt8au")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx5ux")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqihx"]
+
+[node name="box_01" type="Area2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0381i")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dqihx")

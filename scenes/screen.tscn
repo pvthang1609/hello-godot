@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfbbifsppg2jn"]
+
+[ext_resource type="PackedScene" uid="uid://cqlu14mexu513" path="res://scenes/main_characters/mask_dude.tscn" id="2_qc0hx"]
+[ext_resource type="Script" uid="uid://cbvuljuxnnpr2" path="res://scenes/button.gd" id="3_nexl8"]
+[ext_resource type="PackedScene" uid="uid://wfl6r1utvdau" path="res://scenes/terrain/terrain_01.tscn" id="3_qc0hx"]
+[ext_resource type="PackedScene" uid="uid://c6iv4hkr6vrot" path="res://scenes/items/boxs/box_01.tscn" id="4_nexl8"]
+[ext_resource type="PackedScene" uid="uid://bwlyyqssa86ph" path="res://scenes/enimies/angry_pig.tscn" id="5_vhdk8"]
+
+[node name="screen" type="Node2D"]
+
+[node name="Terrain01" parent="." instance=ExtResource("3_qc0hx")]
+position = Vector2(-1, 187)
+
+[node name="box_01" parent="." instance=ExtResource("4_nexl8")]
+position = Vector2(263, 241)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_qc0hx")]
+position = Vector2(61, 27)
+
+[node name="Button" type="Button" parent="."]
+offset_left = 867.0
+offset_top = 172.0
+offset_right = 887.0
+offset_bottom = 185.0
+script = ExtResource("3_nexl8")
+
+[node name="AngryPig" parent="." instance=ExtResource("5_vhdk8")]
+position = Vector2(704, 250)
